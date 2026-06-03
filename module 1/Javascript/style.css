@@ -1,0 +1,27 @@
+body {
+                text-align: center;
+                font-family: Arial;
+                color: white;  
+            }
+
+            #events {
+                display: flex;
+                gap: 20px;
+                justify-content: center;
+                margin-top: 20px;
+            }
+
+            .card {
+                border: 1px solid white;
+                padding: 10px;
+                width: 200px;
+            }
+            body {
+                text-align: center;
+                font-family: Arial;
+
+                background-image: url("https://images.unsplash.com/photo-1503428593586-e225b39bddfe");
+                background-size: cover;
+                background-repeat: no-repeat;
+                background-attachment: fixed;
+            }

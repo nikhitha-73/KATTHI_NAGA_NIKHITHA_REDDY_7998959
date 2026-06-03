@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Community Event Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+<h1>Community Event Portal</h1>
+<select id="filter">
+    <option value="all">All</option>
+    <option value="music">Music</option>
+    <option value="sports">Sports</option>
+</select>
+<input type="text" id="search" placeholder="Search event">
+<div id="events"></div>
+<h2>Register</h2>
+<form id="form">
+    <label>NAME:</label>
+    <input type="text" name="name" placeholder="Name"><br></br>
+    <label>EMAIL:</label>
+    <input type="email" name="email" placeholder="Email"><br></br>
+    <label>EVENTS:</label>
+    <select name="event">
+        <option>Music Fest</option>
+        <option>Football Match</option>
+    </select>
+    <br></br>
+    <button>Register</button>
+</form>
+<script src="main.js"></script>
+</body>
+</html>

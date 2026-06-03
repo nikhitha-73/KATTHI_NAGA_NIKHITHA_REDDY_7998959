@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Community Event Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body{
+            background-color: #f0f8ff;
+        }
+    </style>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header id="home">
+        <h1 style="color:red;">Local Community Event Portal</h1>
+        <p>Connecting People Through Events</p>
+    </header>
+    <nav>
+        <ul class="navMenu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    <section class="eventSection" id="events">
+        <h2>Upcoming Events</h2>
+        <div class="eventCard">
+            <h3>Food Festival</h3>
+            <p>
+                Enjoy delicious foods from different cultures and cuisines.
+            </p>
+            <button class="cta-button" onclick="showForm()">
+                Register
+            </button>
+        </div>
+        <div class="eventCard">
+            <h3>Music Concert</h3>
+            <p>
+                Live performances by local artists and bands.
+            </p>
+            <button class="cta-button" onclick="showForm()">
+                Register
+            </button>
+        </div>
+        <div class="eventCard">
+            <h3>Art Expo</h3>
+            <p>
+                Love is an Art, Just as Living is an Art.
+            </p>
+            <button class="cta-button" onclick="showForm()">
+                Register
+            </button>
+        </div>
+    </section>
+    <section id="registrationForm" class="formSection">
+        <h2>Event Registration Form</h2>
+        <form>
+            <label>Name</label><br>
+            <input type="text" placeholder="Enter your name"><br><br>
+            <label>Email</label><br>
+            <input type="email" placeholder="Enter your email"><br><br>
+            <label>Phone Number</label><br>
+            <input type="tel" placeholder="Enter your phone number"><br><br>
+            <label>Select Event</label><br>
+            <select>
+                <option>Food Festival</option>
+                <option>Music Concert</option>
+                <option>Art Expo</option>
+            </select>
+            <br><br>
+            <button type="submit" class="cta-button">
+                Submit
+            </button>
+        </form>
+    </section>
+    <section id="gallery">
+        <h2>Gallery</h2>
+        <img src="images/ArtExpo.jpeg"alt="Event Image">
+        <img src="images/MusicExpo.webp"alt="Event Image">
+        <img src="images/FoodExpo.avif"alt="Event Image">    
+    </section>
+    <section>
+        <h2>Event Schedule</h2>
+        <table>
+            <tr>
+                <th>Event</th>
+                <th>Date</th>
+                <th>Location</th>
+            </tr>
+            <tr>
+                <td>Food Festival</td>
+                <td>1 June</td>
+                <td>City Park</td>
+            </tr>
+            <tr>
+                <td>Music Concert</td>
+                <td>2 June</td>
+                <td>Community Hall</td>
+            </tr>
+            <tr>
+                <td>Art Expo</td>
+                <td>3 June</td>
+                <td>Main Stadium</td>
+            </tr>
+        </table>
+    </section>
+    <section>
+        <h2>Community Bulletin</h2>
+        <div class="newsArticle">
+            The local community is organizing several exciting events this month.
+            The city council also announced plans for environmental awareness and volunteer activities to improve community interaction.
+        </div>
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <form>
+            <label for="name">Name</label><br>
+            <input type="text" id="name" placeholder="Enter your name"><br><br>
+            <label for="email">Email</label><br>
+            <input type="email" id="email" placeholder="Enter your email"><br><br>
+            <label for="message">Message</label><br>
+            <textarea id="message" placeholder="Write your message"></textarea>
+            <br><br>
+            <button type="submit" class="cta-button">
+                Send
+            </button>
+        </form>
+    </section>
+    <footer>
+        <p>© 2026 Local Community Event Portal</p>
+    </footer>
+    <script>
+        function showForm() {
+            document.getElementById("registrationForm").style.display = "block";
+            document.getElementById("registrationForm")
+            .scrollIntoView({behavior:"smooth"});
+        }
+    </script>
+</body>
+</html>

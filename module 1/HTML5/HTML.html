@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Community Event Portal</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            padding: 0;
+        }
+        nav {
+            background: black;
+            padding: 10px;
+        }
+        nav a {
+            color: white;
+            margin: 10px;
+            text-decoration: none;
+        }
+        #welcomeBanner {
+            background: lightblue;
+            padding: 15px;
+            text-align: center;
+        }
+        .highlight {
+            color: green;
+            font-weight: bold;
+        }
+        table img {
+            width: 150px;
+            height: 100px;
+            border: 2px solid black;
+        }
+        form {
+            margin: 20px;
+        }
+        input, select, textarea {
+            margin: 5px;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="#home">Home</a>
+    <a href="#events">Events</a>
+    <a href="#contact">Contact</a>
+</nav>
+<div id="welcomeBanner">
+    Welcome User! <span style="color:red; font-weight:bold;">Special Offer!</span>
+</div>
+<section id="home">
+    <h2 class="highlight">Welcome to Community Portal</h2>
+</section>
+<section id="events">
+    <h2>Event Gallery</h2>
+    <table>
+        <tr>
+            <td><img src="images/MusicExpo.webp" ondblclick="this.style.width='300px'"></td>
+            <td><img src="images/FoodExpo.avif" ondblclick="this.style.width='300px'"></td>
+            <td><img src="images/TechExpo.jpg" ondblclick="this.style.width='300px'"></td>
+            <td><img src="images/ArtExpo.jpeg" ondblclick="this.style.width='300px'"></td>
+            <td><img src="images/DanceExpo.avif" ondblclick="this.style.width='300px'"></td>
+            <td><img src="images/SportsExpo.webp" ondblclick="this.style.width='300px'"></td>
+        </tr>
+        <tr>
+            <td>MusicExpo</td>
+            <td>FoodExpo</td>
+            <td>TechExpo</td>
+            <td>ArtExpo</td>
+            <td>DanceExpo</td>
+            <td>SportsExpo</td>
+        </tr>
+    </table>
+</section>
+<section id="contact">
+    <h2>Register for Event</h2>
+    <form onsubmit="showMessage(event)">
+        <input type="text" placeholder="Name" required autofocus><br>
+        <input type="email" placeholder="Email" required><br>
+        <input type="date" required><br>
+        <select onchange="showFee(this)">
+            <option>Select Event</option>
+            <option value="150">Sports - ₹150</option>
+            <option value="200">Music - ₹200</option>
+            <option value="200">Dance - ₹200</option>
+            <option value="250">Art - ₹250</option>
+            <option value="300">Tech - ₹300</option>
+            <option value="500">Food - ₹500</option>
+        </select>
+        <p id="fee"></p>
+        <textarea placeholder="Message" onkeyup="countChars(this)"></textarea>
+        <p id="charCount"></p>
+        <br>
+        <button type="submit" onclick="confirmSubmit()">Submit</button>
+    </form>
+    <p id="output"></p>
+</section>
+<section>
+    <h2>Promo Video</h2>
+    <video width="300" controls oncanplay="videoReady()">
+        <source src="videos/EventPromo.mp4">
+    </video>
+</section>
+<button onclick="getLocation()">Find Nearby Events</button>
+<p id="location"></p>
+<script>
+    function showMessage(e) {
+        e.preventDefault();
+        document.getElementById("output").innerHTML = "Registration Successful!";
+    }
+    function confirmSubmit() {
+        alert("Form Submitted!");
+    }
+    function showFee(sel) {
+        document.getElementById("fee").innerHTML = "Fee: ₹" + sel.value;
+        localStorage.setItem("eventFee", sel.value);
+    }
+    function countChars(text) {
+        document.getElementById("charCount").innerHTML =
+            "Characters: " + text.value.length;
+    }
+    function videoReady() {
+        alert("Video ready to play");
+    }
+    function getLocation() {
+        navigator.geolocation.getCurrentPosition(
+            (pos) => {
+                document.getElementById("location").innerHTML =
+                    "Lat: " + pos.coords.latitude +
+                    " Lon: " + pos.coords.longitude;
+            },
+            () => {
+                alert("Permission denied");
+            }
+        );
+    }
+    window.onload = function () {
+        let fee = localStorage.getItem("eventFee");
+        if (fee) {
+            document.getElementById("fee").innerHTML = "Saved Fee: ₹" + fee;
+        }
+    };
+    window.onbeforeunload = function () {
+        return "Are you sure you want to leave?";
+    };
+</script>
+</body>
+</html>
